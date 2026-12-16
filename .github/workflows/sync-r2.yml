@@ -34,7 +34,7 @@ jobs:
     env:
       TAG: ${{ inputs.tag || 'latest' }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           ref: main
           persist-credentials: false
@@ -43,7 +43,7 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/distribute"
           source "$RUNNER_TEMP/distribute/bin/activate"
           python -m pip install --only-binary=:all: --require-hashes -r .github/scripts/requirements.txt
-          python -m unittest discover -s .github/scripts
+          python -m unittest discover -b -s .github/scripts
           echo "$VIRTUAL_ENV/bin" >> "$GITHUB_PATH"
       - name: 仅校验签名、附件及图片
         if: inputs.check_only
