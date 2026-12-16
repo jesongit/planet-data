@@ -1,0 +1,59 @@
+name: 分发公共资料到 xdata
+on:
+  release:
+    types: [published, released]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: latest 更新正式入口，指定 data-N 仅补齐历史对象
+        default: latest
+        required: true
+        type: string
+      check_only:
+        description: 仅校验 GitHub 发布，不访问 R2
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: xdata-${{ github.event_name == 'release' && 'latest' || inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    if: >-
+      github.repository == 'jesongit/planet-data' &&
+      ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+       (github.event_name == 'release' && !github.event.release.prerelease &&
+        !github.event.release.draft && startsWith(github.event.release.tag_name, 'data-')))
+    runs-on: ubuntu-24.04
+    environment: xdata
+    timeout-minutes: 45
+    env:
+      TAG: ${{ inputs.tag || 'latest' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: 安装已锁定依赖并运行测试
+        run: |
+          python3 -m venv "$RUNNER_TEMP/distribute"
+          source "$RUNNER_TEMP/distribute/bin/activate"
+          python -m pip install --only-binary=:all: --require-hashes -r .github/scripts/requirements.txt
+          python -m unittest discover -s .github/scripts
+          echo "$VIRTUAL_ENV/bin" >> "$GITHUB_PATH"
+      - name: 仅校验签名、附件及图片
+        if: inputs.check_only
+        run: python .github/scripts/sync.py --tag "$TAG" --check-only
+      - name: 校验并增量分发到 R2
+        if: ${{ !inputs.check_only }}
+        env:
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          test -n "$R2_ACCESS_KEY_ID" && test -n "$R2_SECRET_ACCESS_KEY" || { echo '缺少 xdata 环境的 R2 对象读写密钥'; exit 1; }
+          python .github/scripts/sync.py --tag "$TAG"

@@ -4,6 +4,20 @@
 
 这里按游戏领域整理物品、图鉴、植物、生物、料理、友邻、岛屿、活动和交易资料。读取单个 JSON、单张图片或离线分片均无需克隆仓库。GitHub 自动生成的 Source code 归档只对应默认分支，实际资料通过下列入口获取。
 
+## 公共镜像
+
+[镜像签名入口](https://xdata.pid.im/planet-data.json) 在对应版本的 JSON 和三档 WebP 全部校验通过后才更新，可能稍晚于 GitHub 正式发行。沿用下文公钥和验签规则，以镜像入口中已验签的 `sequence` 选择路径。
+
+- 数据清单为 `https://xdata.pid.im/releases/data-<sequence>/manifest.json`，核对签名中的 `branches.data.sha256`。数据文件在同一前缀下，按清单的长度和 SHA-256 校验。
+- 在同版 `assets/images.json` 中查询 `files[原图ID][规格]`，访问 `https://xdata.pid.im/images/<规格>/<相对路径>`。规格为 `thumb`、`standard` 或 `hd`。校验文件名中的 SHA-256。原图和 ZIP 仍从 GitHub 的签名附件索引获取。
+- 镜像不可用时可按同一签名快照从 GitHub 下载。校验失败时保留已验证快照。旧版不可用时不要拼接其他版本的文件。
+
+### 维护镜像
+
+正式发布自动触发[分发工作流](.github/workflows/sync-r2.yml)。从 `main` 手动运行时，`latest` 补齐当前正式版并切换镜像入口，`data-N` 仅补齐历史文件。勾选 `check_only` 只验证发行包。首次启用或中断后手动执行 `latest` 即可。不删除旧对象，同序号不同内容或已存在对象冲突时停止。仅支持从 `data-3` 开始的 1.x 发布协议，新主版本需先审核。
+
+`xdata` 环境需要变量 `R2_ACCOUNT_ID` 和仅限 `planet-data` 桶的对象读写密钥 `R2_ACCESS_KEY_ID`、`R2_SECRET_ACCESS_KEY`。仅允许可信维护者发布 `data-*` 标签或修改 `main` 的工作流。版本目录与图片按不可变内容缓存，根入口禁用缓存。分发不使用签名私钥，也不会修改 GitHub 发布。
+
 ## 从一件家具开始
 
 在 [家具列表](https://raw.githubusercontent.com/jesongit/planet-data/data/items/furniture.json) 找到 `id = 2448` 的星礼烛光台。`image` 是原图 SHA-256。用它查询 [标准图索引](https://raw.githubusercontent.com/jesongit/planet-data/images-standard/index.json) 的 `files`，即可得到相对于该图片分支的路径。以下示例适合临时浏览，程序接入请固定签名中的提交。
