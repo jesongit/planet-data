@@ -1,0 +1,1 @@
+{"fertilizers":[{"description":"提升产生更多作物果实的概率","itemId":20080,"name":"硕果累累肥","scoreValue":60},{"description":"提升产生更高品质果实的概率","itemId":20081,"name":"精品提质肥","scoreValue":100},{"description":"缩减作物生长时间（对单日成熟作物不生效）","itemId":20082,"name":"速生促根肥","scoreValue":1000}],"watering":{"neighbors":[1500,2500,3500,5000],"visitors":[1000,2500,3500,4500]}}
