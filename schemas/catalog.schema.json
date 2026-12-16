@@ -1,0 +1,2705 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "activities/achievements.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "major": {
+            "type": "string"
+          },
+          "minor": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "tiers": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "target": {
+                  "type": "integer"
+                },
+                "tier": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "target",
+                "tier"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "description",
+          "id",
+          "major",
+          "name",
+          "tiers"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "activities/chapters.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "activities/events.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "descriptionEn": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "images": {
+            "items": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          },
+          "titleEn": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "description",
+          "descriptionEn",
+          "id",
+          "name",
+          "titleEn"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "activities/quests.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "chapterIds": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "description": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "rewardGroups": {
+            "items": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "itemId": {
+                    "type": "integer"
+                  },
+                  "quantity": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "itemId",
+                  "quantity"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "chapterIds",
+          "id",
+          "rewardGroups"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "activities/season.json": {
+      "additionalProperties": false,
+      "properties": {
+        "chapters": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "taskCount": {
+                "type": "integer"
+              },
+              "title": {
+                "type": "string"
+              },
+              "volume": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "summary",
+              "taskCount",
+              "title",
+              "volume"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "images": {
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "passDescription": {
+          "type": "string"
+        },
+        "passName": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "chapters",
+        "images",
+        "name",
+        "passDescription",
+        "passName",
+        "subtitle"
+      ],
+      "type": "object"
+    },
+    "assets/images.json": {
+      "additionalProperties": false,
+      "properties": {
+        "files": {
+          "additionalProperties": {
+            "additionalProperties": false,
+            "properties": {
+              "hd": {
+                "pattern": "^[a-f0-9]/[a-f0-9]{64}\\.webp$",
+                "type": "string"
+              },
+              "original": {
+                "pattern": "^[a-f0-9]/[a-f0-9]{64}\\.(png|webp|jpg)$",
+                "type": "string"
+              },
+              "standard": {
+                "pattern": "^[a-f0-9]/[a-f0-9]{64}\\.webp$",
+                "type": "string"
+              },
+              "thumb": {
+                "pattern": "^[a-f0-9]/[a-f0-9]{64}\\.webp$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "hd",
+              "original",
+              "standard",
+              "thumb"
+            ],
+            "type": "object"
+          },
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "schemaVersion": {
+          "const": "1.0.0"
+        }
+      },
+      "required": [
+        "files",
+        "schemaVersion"
+      ],
+      "type": "object"
+    },
+    "characters/neighbors.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "abilities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "affinity": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "condition": {
+                  "type": "string"
+                },
+                "tier": {
+                  "type": "integer"
+                },
+                "title": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "tier"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "affinityImage": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "avatarImage": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "birthday": {
+            "additionalProperties": false,
+            "properties": {
+              "day": {
+                "type": "integer"
+              },
+              "month": {
+                "type": "integer"
+              }
+            },
+            "required": [],
+            "type": "object"
+          },
+          "decorImage": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "preferences": {
+            "additionalProperties": false,
+            "properties": {
+              "dislike": {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              "like": {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "dislike",
+              "like"
+            ],
+            "type": "object"
+          },
+          "quotes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "requests": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "difficulty": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "request": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "difficulty",
+                "id",
+                "request",
+                "title"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "rewards": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "itemId": {
+                  "type": "integer"
+                },
+                "kind": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "itemId",
+                "kind"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "stories": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "body": {
+                  "type": "string"
+                },
+                "group": {
+                  "type": "integer"
+                },
+                "title": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "body",
+                "group",
+                "title"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "storyImages": {
+            "items": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "abilities",
+          "affinity",
+          "birthday",
+          "id",
+          "name",
+          "preferences",
+          "quotes",
+          "requests",
+          "rewards",
+          "stories"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "collection/entries.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "acquisition": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "category": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          },
+          "entity": {
+            "additionalProperties": false,
+            "properties": {
+              "domain": {
+                "enum": [
+                  "cooking/recipes",
+                  "creatures/species",
+                  "items/appearance",
+                  "items/furniture",
+                  "items/materials",
+                  "plants/gathering"
+                ]
+              },
+              "id": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "domain",
+              "id"
+            ],
+            "type": "object"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "image": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "introduction": {
+            "type": "string"
+          },
+          "introductionEn": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "seasonImages": {
+            "items": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "acquisition",
+          "category",
+          "id"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "collection/official.json": {
+      "items": {
+        "additionalProperties": false,
+        "else": {
+          "properties": {
+            "points": {
+              "type": "integer"
+            }
+          }
+        },
+        "if": {
+          "properties": {
+            "category": {
+              "const": "creatures"
+            }
+          }
+        },
+        "properties": {
+          "category": {
+            "enum": [
+              "appearance",
+              "cooking",
+              "creatures",
+              "crop-variants",
+              "flowers",
+              "furniture",
+              "materials",
+              "plants"
+            ]
+          },
+          "entityId": {
+            "type": "integer"
+          },
+          "entryId": {
+            "type": "integer"
+          },
+          "points": {
+            "oneOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "items": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "maxItems": 3,
+                "minItems": 3,
+                "type": "array"
+              }
+            ]
+          }
+        },
+        "required": [
+          "category",
+          "entityId",
+          "entryId",
+          "points"
+        ],
+        "then": {
+          "properties": {
+            "points": {
+              "type": "array"
+            }
+          }
+        },
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "collection/rewards.json": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "items": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "itemId": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "quantity": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "itemId",
+                    "name",
+                    "quantity"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "poolId": {
+                "type": "integer"
+              },
+              "tag": {
+                "type": "string"
+              },
+              "threshold": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "items",
+              "poolId",
+              "tag",
+              "threshold"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "score": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "items": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "itemId": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "quantity": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "itemId",
+                    "name",
+                    "quantity"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "poolId": {
+                "type": "integer"
+              },
+              "threshold": {
+                "type": "integer"
+              },
+              "tier": {
+                "type": "integer"
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "items",
+              "poolId",
+              "tier",
+              "title"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "season": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "items": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "itemId": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "quantity": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "itemId",
+                    "name",
+                    "quantity"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "poolId": {
+                "type": "integer"
+              },
+              "seasonId": {
+                "type": "integer"
+              },
+              "seasonName": {
+                "type": "string"
+              },
+              "threshold": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "items",
+              "poolId",
+              "seasonId",
+              "seasonName",
+              "threshold"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "count",
+        "score",
+        "season"
+      ],
+      "type": "object"
+    },
+    "cooking/ingredients.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "condition": {
+            "type": "string"
+          },
+          "itemIds": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "condition",
+          "itemIds"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "cooking/prices.json": {
+      "additionalProperties": false,
+      "properties": {
+        "ingredients": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "itemId": {
+                "type": "integer"
+              },
+              "price": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "itemId",
+              "price"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "proficiencyBonuses": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "ingredients",
+        "proficiencyBonuses"
+      ],
+      "type": "object"
+    },
+    "cooking/recipes.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "appliance": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "effects": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "buffId": {
+                  "type": "integer"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "tier": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "buffId",
+                "description",
+                "name"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "en": {
+            "type": "string"
+          },
+          "exactIngredients": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "itemId": {
+                  "type": "integer"
+                },
+                "quantity": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "itemId",
+                "quantity"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "image": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "ingredients": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "condition": {
+                  "type": "string"
+                },
+                "itemId": {
+                  "type": "integer"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "tier": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "quantity"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "isMiracle": {
+            "type": "boolean"
+          },
+          "largeImage": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "obtain": {
+            "type": "string"
+          },
+          "productId": {
+            "type": "integer"
+          },
+          "qualityRank": {
+            "type": "integer"
+          },
+          "regionFlavor": {
+            "type": "string"
+          },
+          "stamina": {
+            "type": "integer"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "taste": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "appliance",
+          "effects",
+          "exactIngredients",
+          "id",
+          "image",
+          "ingredients",
+          "isMiracle",
+          "name",
+          "productId",
+          "qualityRank",
+          "stamina",
+          "tags",
+          "type"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "cooking/stamina.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "points": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "points"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "creatures/habitats.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "creatureIds": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "habitat": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "season": {
+            "type": "string"
+          },
+          "time": {
+            "type": "string"
+          },
+          "weather": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "creatureIds",
+          "habitat",
+          "region",
+          "season",
+          "time",
+          "weather"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "creatures/species.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          },
+          "galleryImage": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "habitat": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "image": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "largeImage": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "maxCm": {
+            "type": "number"
+          },
+          "method": {
+            "type": "string"
+          },
+          "minCm": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "season": {
+            "type": "string"
+          },
+          "time": {
+            "type": "string"
+          },
+          "weather": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "category",
+          "en",
+          "habitat",
+          "id",
+          "image",
+          "largeImage",
+          "method",
+          "name",
+          "region",
+          "season",
+          "time",
+          "weather"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "economy/bazaar.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "type": "boolean"
+          },
+          "category": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          },
+          "entity": {
+            "additionalProperties": false,
+            "properties": {
+              "domain": {
+                "enum": [
+                  "items/appearance",
+                  "items/furniture"
+                ]
+              },
+              "id": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "domain",
+              "id"
+            ],
+            "type": "object"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "image": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "itemId": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "price": {
+            "type": "integer"
+          },
+          "rank": {
+            "type": "integer"
+          },
+          "tag": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "category",
+          "id",
+          "itemId",
+          "price",
+          "rank",
+          "tag"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "economy/crop-prices.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "priceMax": {
+            "type": "integer"
+          },
+          "priceMin": {
+            "type": "integer"
+          },
+          "seedId": {
+            "type": "integer"
+          },
+          "variants": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "base": {
+                  "type": "integer"
+                },
+                "fruitId": {
+                  "type": "integer"
+                },
+                "max": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "base",
+                "fruitId",
+                "max"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "priceMax",
+          "priceMin",
+          "seedId",
+          "variants"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "economy/market.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "basePrice": {
+            "type": "integer"
+          },
+          "category": {
+            "type": "string"
+          },
+          "entity": {
+            "additionalProperties": false,
+            "properties": {
+              "domain": {
+                "enum": [
+                  "creatures/species",
+                  "items/materials",
+                  "plants/gathering"
+                ]
+              },
+              "id": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "domain",
+              "id"
+            ],
+            "type": "object"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "image": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "qualityRank": {
+            "type": "integer"
+          },
+          "quantityMax": {
+            "type": "integer"
+          },
+          "shiny": {
+            "type": "boolean"
+          },
+          "size": {
+            "additionalProperties": false,
+            "properties": {
+              "max": {
+                "type": "number"
+              },
+              "min": {
+                "type": "number"
+              },
+              "unit": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "max",
+              "min",
+              "unit"
+            ],
+            "type": "object"
+          },
+          "stars": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "basePrice",
+          "category",
+          "id",
+          "kind",
+          "qualityRank",
+          "quantityMax",
+          "shiny"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "economy/shops.json": {
+      "additionalProperties": false,
+      "properties": {
+        "groups": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "tabId": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "tabId"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "items": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "image": {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "image",
+              "name"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "offers": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "groupId": {
+                "type": "integer"
+              },
+              "id": {
+                "type": "integer"
+              },
+              "itemId": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "groupId",
+              "id",
+              "itemId"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "tabs": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "groups",
+        "items",
+        "offers",
+        "tabs"
+      ],
+      "type": "object"
+    },
+    "economy/tv-shopping.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string"
+          },
+          "entity": {
+            "additionalProperties": false,
+            "properties": {
+              "domain": {
+                "enum": [
+                  "items/appearance",
+                  "items/furniture"
+                ]
+              },
+              "id": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "domain",
+              "id"
+            ],
+            "type": "object"
+          },
+          "image": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "itemId": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "price": {
+            "type": "integer"
+          },
+          "rank": {
+            "type": "integer"
+          },
+          "tag": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "category",
+          "channel",
+          "itemId",
+          "price",
+          "rank",
+          "tag"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "items/actions.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "image": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "category",
+          "en",
+          "id",
+          "name"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "items/appearance-sets.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          },
+          "frames": {
+            "items": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "image": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "memberIds": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          },
+          "obtain": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "en",
+          "id",
+          "memberIds",
+          "name"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "items/appearance.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "image": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "largeImage": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "obtain": {
+            "type": "string"
+          },
+          "qualityRank": {
+            "type": "integer"
+          },
+          "setId": {
+            "type": "integer"
+          },
+          "tag": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "category",
+          "en",
+          "id",
+          "name",
+          "qualityRank",
+          "tag"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "items/avatars.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "image": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "obtain": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "category",
+          "en",
+          "id",
+          "image",
+          "name"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "items/building-blueprints.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "image": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "obtain": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "category",
+          "en",
+          "id",
+          "image",
+          "name",
+          "obtain"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "items/currencies.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "image": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "obtain": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "description",
+          "en",
+          "id",
+          "image",
+          "name"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "items/design-card-icons.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "image": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "image"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "items/entertainment.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "image": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "obtain": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "category",
+          "description",
+          "en",
+          "id",
+          "image",
+          "name"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "items/furniture-sets.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "image": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "memberIds": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          },
+          "obtain": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "en",
+          "id",
+          "image",
+          "memberIds",
+          "name",
+          "obtain"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "items/furniture.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "cardId": {
+            "type": "integer"
+          },
+          "cardName": {
+            "type": "string"
+          },
+          "craftable": {
+            "type": "boolean"
+          },
+          "defaultColorTags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "depth": {
+            "type": "number"
+          },
+          "description": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "image": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "largeImage": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "materialTags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "materials": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "itemId": {
+                  "type": "integer"
+                },
+                "quantity": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "itemId",
+                "quantity"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          },
+          "obtain": {
+            "type": "string"
+          },
+          "qualityRank": {
+            "type": "integer"
+          },
+          "setId": {
+            "type": "integer"
+          },
+          "tag": {
+            "type": "string"
+          },
+          "width": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "craftable",
+          "id",
+          "name"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "items/gift-boxes.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "image": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "obtain": {
+            "type": "string"
+          },
+          "rewards": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "itemId": {
+                  "type": "integer"
+                },
+                "quantity": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "itemId",
+                "quantity"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "category",
+          "en",
+          "id",
+          "image",
+          "name",
+          "rewards"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "items/ground-designs.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "image": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "obtain": {
+            "type": "string"
+          },
+          "planting": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "category",
+          "en",
+          "group",
+          "id",
+          "name"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "items/materials.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "en": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "image": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "obtain": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "en",
+          "id",
+          "name"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "items/planet-decorations.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "image": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "obtain": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "category",
+          "en",
+          "id",
+          "image",
+          "name",
+          "obtain"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "items/titles.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "image": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "obtain": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "category",
+          "en",
+          "id",
+          "name"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "plants/chains.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "flowerMaterialId": {
+            "type": "integer"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "image": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "stages": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "image",
+          "name",
+          "stages"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "plants/crops.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "days": {
+            "type": "integer"
+          },
+          "en": {
+            "type": "string"
+          },
+          "harvestRounds": {
+            "type": "integer"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "image": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "largeImage": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "maturityDays": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "obtain": {
+            "type": "string"
+          },
+          "qualityTiers": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "type": "integer"
+                },
+                "values": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "integer"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "values"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "sprout": {
+            "type": "string"
+          },
+          "yieldTiers": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "tier": {
+                  "type": "integer"
+                },
+                "values": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "values"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "en",
+          "harvestRounds",
+          "id",
+          "image",
+          "largeImage",
+          "maturityDays",
+          "name",
+          "obtain",
+          "qualityTiers",
+          "sprout",
+          "yieldTiers"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "plants/cultivation.json": {
+      "additionalProperties": false,
+      "properties": {
+        "fertilizers": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "itemId": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "scoreValue": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "description",
+              "itemId",
+              "name",
+              "scoreValue"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "watering": {
+          "additionalProperties": false,
+          "properties": {
+            "neighbors": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "visitors": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "neighbors",
+            "visitors"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "fertilizers",
+        "watering"
+      ],
+      "type": "object"
+    },
+    "plants/flowers.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "budId": {
+            "type": "integer"
+          },
+          "budName": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "image": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "materialId": {
+            "type": "integer"
+          },
+          "materialName": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "obtain": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "materialId",
+          "materialName",
+          "name"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "plants/gathering.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "image": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "largeImage": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "obtain": {
+            "type": "string"
+          },
+          "tag": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "category",
+          "en",
+          "id",
+          "name"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "plants/variants.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "form": {
+            "type": "string"
+          },
+          "formCode": {
+            "type": "string"
+          },
+          "fruitId": {
+            "type": "integer"
+          },
+          "fruitName": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "image": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "mutation": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "rank": {
+            "type": "string"
+          },
+          "rankCode": {
+            "type": "string"
+          },
+          "seedId": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "form",
+          "formCode",
+          "fruitId",
+          "fruitName",
+          "id",
+          "image",
+          "name",
+          "rank",
+          "rankCode",
+          "seedId"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "world/islands.json": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "creatureIds": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "en": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "images": {
+            "items": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "theme": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "creatureIds",
+          "en",
+          "id",
+          "name",
+          "region",
+          "theme"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "world/regions.json": {
+      "additionalProperties": false,
+      "properties": {
+        "coordinates": {
+          "additionalProperties": false,
+          "properties": {
+            "origin": {
+              "type": "string"
+            },
+            "referenceHeight": {
+              "type": "integer"
+            },
+            "referenceWidth": {
+              "type": "integer"
+            },
+            "unit": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "origin",
+            "referenceHeight",
+            "referenceWidth",
+            "unit"
+          ],
+          "type": "object"
+        },
+        "regions": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "encounters": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "islandId": {
+                      "type": "integer"
+                    },
+                    "neighborId": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "islandId",
+                    "neighborId"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "id": {
+                "type": "string"
+              },
+              "islands": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "islandId": {
+                      "type": "integer"
+                    },
+                    "unlockVisits": {
+                      "type": "integer"
+                    },
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "islandId",
+                    "unlockVisits",
+                    "x",
+                    "y"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "encounters",
+              "id",
+              "islands",
+              "name"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "coordinates",
+        "regions"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "activities/achievements.json",
+    "activities/chapters.json",
+    "activities/events.json",
+    "activities/quests.json",
+    "activities/season.json",
+    "assets/images.json",
+    "characters/neighbors.json",
+    "collection/entries.json",
+    "collection/official.json",
+    "collection/rewards.json",
+    "cooking/ingredients.json",
+    "cooking/prices.json",
+    "cooking/recipes.json",
+    "cooking/stamina.json",
+    "creatures/habitats.json",
+    "creatures/species.json",
+    "economy/bazaar.json",
+    "economy/crop-prices.json",
+    "economy/market.json",
+    "economy/shops.json",
+    "economy/tv-shopping.json",
+    "items/actions.json",
+    "items/appearance-sets.json",
+    "items/appearance.json",
+    "items/avatars.json",
+    "items/building-blueprints.json",
+    "items/currencies.json",
+    "items/design-card-icons.json",
+    "items/entertainment.json",
+    "items/furniture-sets.json",
+    "items/furniture.json",
+    "items/gift-boxes.json",
+    "items/ground-designs.json",
+    "items/materials.json",
+    "items/planet-decorations.json",
+    "items/titles.json",
+    "plants/chains.json",
+    "plants/crops.json",
+    "plants/cultivation.json",
+    "plants/flowers.json",
+    "plants/gathering.json",
+    "plants/variants.json",
+    "world/islands.json",
+    "world/regions.json"
+  ],
+  "title": "星布谷地领域资料，按逻辑文件路径映射到解析后的 JSON 内容",
+  "type": "object",
+  "version": "1.0.0"
+}
