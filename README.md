@@ -54,6 +54,8 @@ console.log(item.name, raw + 'images-standard/' + index.files[item.image])
 
 从 [data-5](https://github.com/jesongit/planet-data/releases/tag/data-5) 起使用 1.1.0 结构。`characters/letters.json` 按信件编号区分同文但奖励不同的信件。`economy/shop-details.json` 的 `offers` 通过 `id` 与 `economy/shops.json` 的 `offers` 关联。新增字段及兼容性说明见[变更记录](CHANGELOG.md)。
 
+1.2.0 结构增加住宅等级、旅行、日历、服饰交易等资料。友邻委托以编号关联 `requests` 和 `requestDetails`。标有 `source = supplement` 的记录保留对应修订，使用时优先读取当前配置。校验完整快照前，请先按签名入口中的结构版本和摘要选择对应规范。
+
 ## 图片与离线包
 
 | 规格 | 内容 | 浏览分支 |

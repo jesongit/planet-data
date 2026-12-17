@@ -1,5 +1,17 @@
 # 结构变更记录
 
+## 1.2.0
+
+沿用 [1.1.0 规范](https://github.com/jesongit/planet-data/tree/40952eba86c9e15dc1947f3b3ec6656a70d135ac/schemas) 的实体和图鉴编号、签名、图片寻址及旧字段语义。增加 13 份独立文件和 13 份现有文件的可选字段。校验完整快照时使用本次签名对应的 Schema。仅支持旧版的读取方可继续使用原快照。缺省值不代表零、已解锁或已开放。
+
+- `items/furniture.json`、`items/furniture-sets.json` 和 `items/appearance.json` 补充细分类、获取途径和服饰属性。`collection/entries.json` 增加套组、解锁卡、活动成员、展示编号与研究奖励。图鉴套组不等同商品套装，活动编号不能直接作为季节奖励编号。`candidate` 表示候选译文，不能据此判定研究完成。`creatures/species.json` 新增图鉴栖息地等字段，`activities/achievements.json` 的 `categoryKnown` 标识分类是否已确认。
+- `cooking/recipes.json` 的 `defaultSlots` 按 `slot` 关联，不能用精确材料的数组位置代替。`plants/crops.json`、`plants/variants.json`、`plants/flowers.json` 补充虫害、品种、品质和杂交信息。`plants/cultivation.json` 的 `gradeConditions` 为全局条件，保留配置位置与分值。
+- `characters/neighbors.json` 新增评价、好感任务、能力说明和委托细节。按委托 ID 关联 `requests` 与 `requestDetails`。`threshold` 与 `thresholdText` 独立保留，条件引用不能作为可执行条件。
+- `world/calendar.json` 的起止时间保留配置原文，无时区。`world/travel.json` 提供登陆消耗。`world/islands.json` 的 `levelWeights` 按等级列出权重，不表示概率。`world/home-levels.json` 给出住宅等级、尺寸、消耗和可确认的评分门槛，`testLabel` 仅标注名称中明确带有测试后缀的配置，配置存在不代表可用。
+- `economy/wardrobe.json` 按交易行列出服饰币商品与条件。`economy/item-values.json` 按 `itemId` 给出 `valueField14`，可对照鱼价及食材基价，不能据此推断所有物品均可出售。
+- `world/luca-levels.json`、`economy/voyage-offers.json`、`activities/souvenir-rewards.json` 为当前客户端的露卡等级消耗、唤舟池及兑换、纪念礼奖励及兑换。唤舟按 `groupId` 关联，纪念礼同档可有多行，空费用不重复计价。
+- `world/luca.json`、`world/homes.json`、`items/hair.json`、`activities/souvenirs.json`、`economy/voyage.json` 均标注 `source = supplement` 与 `sourceRevision`。仅作对应修订的补充资料，住宅文件只保留评分标准，其余按等级、花材 ID、奖励 ID 或池 ID 关联。与当前配置不一致时优先采用当前配置，不应用旧值填补当前缺项。
+
 ## 1.1.0
 
 自 [data-5](https://github.com/jesongit/planet-data/releases/tag/data-5) 启用。保留 1.0.0 的图鉴主键、图片路径和签名协议。升级时改用 1.1.0 的两份 Schema 校验签名载荷和数据目录，按同一签名快照更新数据和图片索引。仅支持 [1.0.0 规范](https://github.com/jesongit/planet-data/tree/db502fe/schemas) 的读取方可继续使用已验证的 [data-4](https://github.com/jesongit/planet-data/releases/tag/data-4) 快照。
