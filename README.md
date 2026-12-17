@@ -44,13 +44,15 @@ console.log(item.name, raw + 'images-standard/' + index.files[item.image])
 | `items/` | 家具、服饰、套装、材料、货币、动作等。套装通过 `memberIds` 指向对应物品 |
 | `collection/` | 图鉴条目、正式收录和奖励。`official.json` 中 `entryId` 指向 `entries.json` 的 `id`，`category` 和 `entityId` 标识对应实体 |
 | `creatures/`、`plants/`、`cooking/` | 物种与栖息地、种子与变种、食材和配方。配方编号和产物 `productId` 可以不同 |
-| `characters/`、`world/` | 友邻和偏好、岛屿、生物分布、区域坐标和相遇条件 |
-| `activities/`、`economy/` | 章节、任务、成就、活动、商品和价格参数 |
+| `characters/`、`world/` | 友邻和偏好、信件与奖励、岛屿资源、生物分布、星图和相遇条件 |
+| `activities/`、`economy/` | 章节与任务关联、成就、活动、商品、销售条件和价格参数 |
 | `assets/images.json` | `files[图片 ID]` 给出四种规格的相对路径 |
 
 图鉴和商品可含 `entity`。例如 `{"domain":"items/furniture","id":1101}` 指向 `items/furniture.json` 内的 `id = 1101`。相同名称、说明和图片可省略，先读取主实体的展示字段，再应用当前记录的显式值，保留各自的编号。仅使用清单中已知的领域路径。
 
 正式图鉴单独列出收录关系。家具 `2448` 有实体，本版不计入正式收录。`points` 通常为固定分值，生物为一至三星对应的累计分值，取对应星级一项。`cooking`、`flowers`、`crop-variants` 分别关联配方、花株和变种，图鉴编号对应产物、花材和果实。`plants`、`materials` 直接使用图鉴编号。
+
+从 [data-5](https://github.com/jesongit/planet-data/releases/tag/data-5) 起使用 1.1.0 结构。`characters/letters.json` 按信件编号区分同文但奖励不同的信件。`economy/shop-details.json` 的 `offers` 通过 `id` 与 `economy/shops.json` 的 `offers` 关联。新增字段及兼容性说明见[变更记录](CHANGELOG.md)。
 
 ## 图片与离线包
 
