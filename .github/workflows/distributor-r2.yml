@@ -1,0 +1,27 @@
+name: Distributor 独立节点 r2.pid.im
+on:
+  schedule:
+    - cron: '47 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: distributor-r2
+  cancel-in-progress: false
+jobs:
+  upload:
+    if: github.repository == 'jesongit/planet-data' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment: xdata
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: jesongit/distributor
+          ref: 13a31a44d18d4e28553a601fdcb1a4c7aab98409
+          persist-credentials: false
+      - uses: ./deploy/xdata
+        with:
+          account: ${{ vars.R2_ACCOUNT_ID }}
+          access: ${{ secrets.R2_ACCESS_KEY_ID }}
+          secret: ${{ secrets.R2_SECRET_ACCESS_KEY }}
