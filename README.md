@@ -14,7 +14,9 @@
 
 ### 维护镜像
 
-正式发布自动触发[分发工作流](.github/workflows/sync-r2.yml)。从 `main` 手动运行时，`latest` 补齐当前正式版并切换镜像入口，`data-N` 仅补齐历史文件。勾选 `check_only` 只验证发行包。首次启用或中断后手动执行 `latest` 即可。不删除旧对象，同序号不同内容或已存在对象冲突时停止。仅支持从 `data-3` 开始的 1.x 发布协议，新主版本需先审核。
+原有镜像的域名和文件路径保持不变，分发程序及测试已迁至 [Distributor](https://github.com/jesongit/distributor/tree/main/deploy/xdata)。本仓库的[工作流](.github/workflows/sync-r2.yml)负责触发和提供 R2 授权，固定检出已审核的 Distributor 提交。正式发布时自动更新旧客户端入口，保留所有历史 JSON 和三档图片。相同序号有内容冲突时停止，支持从 `data-3` 开始的 1.x 协议。
+
+[新增 R2 节点](https://xdata.pid.im/distributor/status.json)使用独立的 `/distributor/` 前缀，每小时跟随 Distributor 签名目录同步资料和工具箱，按项目的版本保留策略管理该前缀。在 `main` 手动执行 `latest` 可复核并补齐两套路径。`data-N` 只回填旧客户端历史文件。勾选 `check_only` 只校验资料发布。
 
 `xdata` 环境需要变量 `R2_ACCOUNT_ID` 和仅限 `planet-data` 桶的对象读写密钥 `R2_ACCESS_KEY_ID`、`R2_SECRET_ACCESS_KEY`。仅允许可信维护者发布 `data-*` 标签或修改 `main` 的工作流。版本目录与图片按不可变内容缓存，根入口禁用缓存。分发不使用签名私钥，也不会修改 GitHub 发布。
 
