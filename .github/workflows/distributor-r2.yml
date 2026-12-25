@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: jesongit/distributor
-          ref: 13a31a44d18d4e28553a601fdcb1a4c7aab98409
+          ref: 3404829800cf61dd0d7a3549b18cd87b35f0fa9a
           persist-credentials: false
       - uses: ./deploy/xdata
         with:
