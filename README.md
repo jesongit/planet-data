@@ -62,6 +62,8 @@ console.log(item.name, raw + 'images-standard/' + index.files[item.image])
 
 1.2.0 结构增加住宅等级、旅行、日历、服饰交易等资料。友邻委托以编号关联 `requests` 和 `requestDetails`。标有 `source = supplement` 的记录保留对应修订，使用时优先读取当前配置。校验完整快照前，请先按签名入口中的结构版本和摘要选择对应规范。
 
+1.3.0 在 `cooking/recipes.json` 中增加可选的 `advanceRecipeId`。用它查找同表中 `id` 相同的目标菜谱。查找进阶来源时，保留所有 `advanceRecipeId` 等于当前菜谱 `id` 的记录。两端可以跨菜类或品质相同。1.2.0 及更早版本未提供这一关联。
+
 ## 图片与离线包
 
 | 规格 | 内容 | 浏览分支 |
