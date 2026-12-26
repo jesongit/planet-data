@@ -1,0 +1,43 @@
+name: Transfer R2 access to distributor xdata once
+on: workflow_dispatch
+permissions: {}
+jobs:
+  transfer:
+    if: github.repository == 'jesongit/planet-data' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    environment: xdata
+    timeout-minutes: 5
+    steps:
+      - name: Seal only for jesongit/distributor environment xdata
+        shell: bash
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          python3 - <<'PY'
+          import base64, ctypes, ctypes.util, json, os
+          lib = ctypes.util.find_library('sodium')
+          if not lib:
+              raise SystemExit('Missing libsodium')
+          sodium = ctypes.CDLL(lib)
+          assert sodium.sodium_init() >= 0
+          key = base64.b64decode('H6it/+K/JeazJh9k0UllfuoU3h67lvLXlvJAObLuYBg=')
+          assert len(key) == 32
+          sealed = {}
+          for name in ['R2_ACCESS_KEY_ID','R2_SECRET_ACCESS_KEY']:
+              value = os.environ[name].encode()
+              if not value:
+                  raise SystemExit('Missing environment secret')
+              box = ctypes.create_string_buffer(len(value)+48)
+              if sodium.crypto_box_seal(box, value, ctypes.c_ulonglong(len(value)), key) != 0:
+                  raise SystemExit('Sealing failed')
+              sealed[name] = base64.b64encode(box.raw).decode()
+          with open('sealed.json','x') as f:
+              json.dump(dict(key_id='3380204578043523366',sealed=sealed), f)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sealed-xdata
+          path: sealed.json
+          retention-days: 1
+          if-no-files-found: error
