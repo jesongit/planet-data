@@ -556,17 +556,12 @@
           "type": "string"
         },
         "source": {
-          "const": "supplement",
+          "const": "client",
           "type": "string"
-        },
-        "sourceRevision": {
-          "minimum": 1,
-          "type": "integer"
         }
       },
       "required": [
         "source",
-        "sourceRevision",
         "season",
         "currency",
         "bell",
@@ -615,7 +610,7 @@
           "type": "object"
         },
         "schemaVersion": {
-          "const": "1.3.0"
+          "const": "1.4.0"
         }
       },
       "required": [
@@ -2760,6 +2755,17 @@
                 "minimum": 1,
                 "type": "integer"
               },
+              "memberId": {
+                "minimum": 1,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "name": {
+                "minLength": 1,
+                "type": "string"
+              },
               "price": {
                 "minimum": 0,
                 "type": "integer"
@@ -2779,7 +2785,9 @@
               "itemId",
               "quantity",
               "price",
-              "currencyId"
+              "currencyId",
+              "name",
+              "memberId"
             ],
             "type": "object"
           },
@@ -2876,17 +2884,12 @@
           "type": "array"
         },
         "source": {
-          "const": "supplement",
+          "const": "client",
           "type": "string"
-        },
-        "sourceRevision": {
-          "minimum": 1,
-          "type": "integer"
         }
       },
       "required": [
         "source",
-        "sourceRevision",
         "pools"
       ],
       "type": "object"
@@ -2938,6 +2941,10 @@
           "itemId": {
             "minimum": 1,
             "type": "integer"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string"
           },
           "price": {
             "minimum": 0,
@@ -3285,7 +3292,6 @@
         },
         "required": [
           "category",
-          "description",
           "en",
           "id",
           "image",
@@ -3596,6 +3602,10 @@
             "pattern": "^[0-9a-f]{64}$",
             "type": "string"
           },
+          "itemId": {
+            "minimum": 1,
+            "type": "integer"
+          },
           "name": {
             "type": "string"
           },
@@ -3744,17 +3754,12 @@
           "type": "array"
         },
         "source": {
-          "const": "supplement",
+          "const": "client",
           "type": "string"
-        },
-        "sourceRevision": {
-          "minimum": 1,
-          "type": "integer"
         }
       },
       "required": [
         "source",
-        "sourceRevision",
         "colors",
         "modes",
         "flowers",
@@ -4508,17 +4513,12 @@
           "type": "array"
         },
         "source": {
-          "const": "supplement",
+          "const": "client",
           "type": "string"
-        },
-        "sourceRevision": {
-          "minimum": 1,
-          "type": "integer"
         }
       },
       "required": [
         "source",
-        "sourceRevision",
         "criteria"
       ],
       "type": "object"
@@ -4743,6 +4743,10 @@
                 "items": {
                   "additionalProperties": false,
                   "properties": {
+                    "description": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
                     "gains": {
                       "items": {
                         "additionalProperties": false,
@@ -4780,7 +4784,8 @@
                   "required": [
                     "galaxy",
                     "title",
-                    "gains"
+                    "gains",
+                    "description"
                   ],
                   "type": "object"
                 },
@@ -4798,17 +4803,12 @@
           "type": "array"
         },
         "source": {
-          "const": "supplement",
+          "const": "client",
           "type": "string"
-        },
-        "sourceRevision": {
-          "minimum": 1,
-          "type": "integer"
         }
       },
       "required": [
         "source",
-        "sourceRevision",
         "galaxies",
         "levels"
       ],
@@ -5053,5 +5053,5 @@
   ],
   "title": "星布谷地领域资料，按逻辑文件路径映射到解析后的 JSON 内容",
   "type": "object",
-  "version": "1.3.0"
+  "version": "1.4.0"
 }

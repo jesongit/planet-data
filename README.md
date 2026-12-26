@@ -64,6 +64,8 @@ console.log(item.name, raw + 'images-standard/' + index.files[item.image])
 
 1.3.0 在 `cooking/recipes.json` 中增加可选的 `advanceRecipeId`。用它查找同表中 `id` 相同的目标菜谱。查找进阶来源时，保留所有 `advanceRecipeId` 等于当前菜谱 `id` 的记录。两端可以跨菜类或品质相同。1.2.0 及更早版本未提供这一关联。
 
+1.4.0 起，露卡解锁、住宅评分、染发、当季纪念礼和唤舟套组随客户端配置更新。这五份专题使用 `source = client`，来源修订取清单中的 `game.dataRevision`。读取旧版时仍需识别 `sourceRevision`。路面和印花可通过 `itemId` 关联解锁物品。唤舟商品的 `memberId` 可为空，核对套组时先检查商品本身是否为成员，再检查该映射。详见[变更记录](CHANGELOG.md)。
+
 ## 图片与离线包
 
 | 规格 | 内容 | 浏览分支 |
